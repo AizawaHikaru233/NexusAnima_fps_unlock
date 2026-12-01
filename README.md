@@ -2,6 +2,8 @@
 
 <https://github.com/AizawaHikaru233/NexusAnima_fps_unlock> · **[中文说明](README.zh-CN.md)** · **[网页版介绍](docs/index.html)**
 
+![Overview](docs/preview.png)
+
 Unlocks the 60 FPS cap in **Honkai: Nexus Anima / 崩坏因缘精灵** (PC).
 
 Fork of [genshin-fps-unlock](https://github.com/34736384/genshin-fps-unlock) (MIT) — the UI is kept as-is,
