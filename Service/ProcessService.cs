@@ -42,6 +42,12 @@ namespace NexusAnimaUnlocker.Service
                 return false;
             }
 
+            // 用户可能已经手动开着游戏（例如路径设置里自动检测到的那份）：
+            // 这时候不要再启动第二个实例，交给 UnlockerPoll 接管即可
+            if (IsGameProcessAlive()) {
+                return true;
+            }
+
             if (_gameHandle != IntPtr.Zero) {
                 Native.CloseHandle(_gameHandle);
                 _gameHandle = IntPtr.Zero;
@@ -71,6 +77,22 @@ namespace NexusAnimaUnlocker.Service
             if (_gameHandle != IntPtr.Zero)
                 Native.CloseHandle(_gameHandle);
             _memoryService.Dispose();
+        }
+
+        /// <summary>按进程名判断游戏是否已经在跑（用户手动启动、或刚在路径设置里被检测到）</summary>
+        private static bool IsGameProcessAlive()
+        {
+            try {
+                foreach (var p in Process.GetProcessesByName(ProcessName)) {
+                    using (p) {
+                        return true;
+                    }
+                }
+            }
+            catch {
+                // 拿不到进程列表时按"没在跑"处理
+            }
+            return false;
         }
 
         private bool IsGameRunning()
