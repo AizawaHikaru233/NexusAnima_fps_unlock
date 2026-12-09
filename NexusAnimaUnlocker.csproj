@@ -21,8 +21,8 @@
     <Product>Nexus Anima FPS Unlocker</Product>
     <AssemblyTitle>Nexus Anima FPS Unlocker</AssemblyTitle>
     <Description>Frame rate unlocker for Honkai: Nexus Anima (崩坏因缘精灵)</Description>
-    <Version>1.0.2</Version>
-    <FileVersion>1.0.2.0</FileVersion>
+    <Version>1.0.3</Version>
+    <FileVersion>1.0.3.0</FileVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)'=='ReleaseMin'">
